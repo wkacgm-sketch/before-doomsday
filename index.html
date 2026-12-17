@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مارول؛ پیش از روز رستاخیز — مرکز فرماندهی تاکتیکی</title>
+  <!-- Google Fonts: Vazirmatn (Body) + JetBrains Mono (NASA Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Lalezar', 'Vazirmatn', 'system-ui', 'sans-serif'],
+            sans: ['Vazirmatn', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace']
+          },
+          colors: {
+            obsidian: '#04060a',
+            space: '#070b14',
+            panel: '#0c1220',
+            cyanx: { DEFAULT: '#38bdf8', light: '#7dd3fc', dark: '#0284c7' },
+            gold: { DEFAULT: '#e5b85c', light: '#fde09b', dark: '#a97b1e' },
+            doom: { DEFAULT: '#10b981', light: '#34d399', dark: '#064e3b' },
+            crimson: { DEFAULT: '#b91c1c', light: '#f87171' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =====================================================
+       LOCAL LALEZAR FONT (Loaded from image/ folder)
+    ===================================================== */
+    @font-face {
+      font-family: 'Lalezar';
+      src: url('image/lalezar.woff2') format('woff2'),
+           url('image/lalezar.ttf') format('truetype'),
+           url('image/lalezar.otf') format('opentype');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root { color-scheme: dark; }
+    html, body {
+      font-family: 'Vazirmatn', system-ui, sans-serif;
+      background-color: #04060a;
+      color: #EAE8E3;
+      overflow-x: hidden;
+    }
+    .font-display {
+      font-family: 'Lalezar', 'Vazirmatn', system-ui, sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #04060a; }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #38bdf8, #e5b85c, #10b981);
+      border-radius: 99px;
+    }
+
+    /* 3D Starfield Canvas & Holodeck Floor */
+    #spaceCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .holodeck-floor {
+      position: fixed;
+      bottom: -18vh;
+      left: -25vw;
+      right: -25vw;
+      height: 55vh;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+        linear-gradient(to top, rgba(16, 185, 129, 0.12) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(650px) rotateX(72deg);
+      mask-image: radial-gradient(ellipse 68% 75% at 50% 80%, rgba(0,0,0,0.9), transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 75% at 50% 80%, rgba(0,0,0,0.9), transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+      animation: gridDrift 18s linear infinite;
+    }
+    @keyframes gridDrift {
+      0% { background-position: 0 0; }
+      100% { background-position: 0 64px; }
+    }
+
+    /* Radar Sweep & Subtle Scanlines */
+    .radar-sweep {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(56, 189, 248, 0.016) 0px,
+        rgba(56, 189, 248, 0.016) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+    }
+    .radar-beam {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 110vmax;
+      height: 110vmax;
+      margin: -55vmax 0 0 -55vmax;
+      background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.075) 0deg, rgba(56, 189, 248, 0) 36deg, transparent 360deg);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      animation: radarSpin 18s linear infinite;
+      opacity: 0.48;
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* NASA Glass HUD Panels with Targeting Brackets */
+    .hud-panel {
+      position: relative;
+      background: linear-gradient(145deg, rgba(12, 18, 32, 0.86), rgba(4, 7, 13, 0.94));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 26px 65px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(125, 211, 252, 0.12);
+    }
+    .hud-panel::before,
+    .hud-panel::after {
+      content: '';
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      border-color: rgba(56, 189, 248, 0.72);
+      border-style: solid;
+    }
+    .hud-panel::before { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
+    .hud-panel::after { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
+
+    .glass-doom-3d {
+      position: relative;
+      background: linear-gradient(145deg, rgba(6, 46, 33, 0.85), rgba(5, 11, 10, 0.95));
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      box-shadow: 0 0 70px rgba(16, 185, 129, 0.22), 0 30px 70px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(110, 231, 183, 0.22);
+    }
+
+    /* 3D Hero Stage Rings & Levitation */
+    .stage-3d { perspective: 1400px; transform-style: preserve-3d; }
+    .preserve-3d { transform-style: preserve-3d; }
+    @keyframes orbitRingA { 0% { transform: rotateX(68deg) rotateZ(0deg); } 100% { transform: rotateX(68deg) rotateZ(360deg); } }
+    @keyframes orbitRingB { 0% { transform: rotateX(72deg) rotateY(18deg) rotateZ(360deg); } 100% { transform: rotateX(72deg) rotateY(18deg) rotateZ(0deg); } }
+    .ring-a { animation: orbitRingA 24s linear infinite; }
+    .ring-b { animation: orbitRingB 32s linear infinite; }
+    @keyframes levitate { 0%, 100% { transform: translateY(0) translateZ(20px); } 50% { transform: translateY(-10px) translateZ(28px); } }
+    .levitate { animation: levitate 5.5s ease-in-out infinite; }
+
+    /* Shimmer Gold & Doom Typography */
+    @keyframes shimmer { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+    .gold-text {
+      background: linear-gradient(120deg, #fde09b 0%, #e5b85c 35%, #fff5d6 50%, #e5b85c 65%, #a97b1e 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s ease-in-out infinite;
+    }
+    .doom-text {
+      background: linear-gradient(120deg, #6ee7b7 0%, #10b981 45%, #fde09b 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6.5s ease-in-out infinite;
+    }
+
+    /* Universal Clickable Character HUD Badge */
+    .char-ref {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 7px;
+      margin: 0 1px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #7dd3fc;
+      font-weight: 700;
+      font-size: 0.94em;
+      line-height: 1.55;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.18s ease;
+    }
+    .char-ref::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    .char-ref:hover {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #7dd3fc;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+    @keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+    /* 3D Coverflow Carousel */
+    .coverflow-stage {
+      perspective: 1300px;
+      height: 410px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .coverflow-item {
+      position: absolute;
+      width: 248px;
+      max-width: 72vw;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease, filter 0.5s ease;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    /* 3D Tilt Cards */
+    .tilt-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      will-change: transform;
+    }
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(260px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(56, 189, 248, 0.22), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+
+    /* 3D Orbiting Infinity Stones */
+    .stones-orbit-stage { perspective: 1000px; height: 290px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .stones-orbit-ring { position: relative; width: 260px; height: 260px; transform-style: preserve-3d; animation: stonesSpin 22s linear infinite; }
+    .stones-orbit-ring:hover { animation-play-state: paused; }
+    @keyframes stonesSpin { 0% { transform: rotateX(16deg) rotateY(0deg); } 100% { transform: rotateX(16deg) rotateY(360deg); } }
+    .stone-orb-node {
+      position: absolute; top: 50%; left: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
+      border-radius: 9999px; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: filter 0.25s ease;
+    }
+    .stone-orb-node:hover { filter: brightness(1.3); }
+
+    /* 3D Button */
+    .btn-3d-gold {
+      background: linear-gradient(135deg, #fde09b 0%, #e5b85c 50%, #a97b1e 100%);
+      color: #04060a;
+      box-shadow: 0 10px 28px rgba(229, 184, 92, 0.38), 0 4px 0 #7a5812;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-3d-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(229, 184, 92, 0.55), 0 6px 0 #7a5812; }
+    .btn-3d-gold:active { transform: translateY(2px); box-shadow: 0 4px 14px rgba(229, 184, 92, 0.32), 0 2px 0 #7a5812; }
+
+    /* Metric Bar */
+    .metric-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; }
+    .metric-fill { height: 100%; border-radius: 999px; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Scroll Reveal */
+    .reveal-3d {
+      opacity: 0;
+      transform: perspective(1000px) translateY(34px) rotateX(6deg) scale(0.98);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-3d.visible { opacity: 1; transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1); }
+
+    /* Floating Spatial Dock */
+    .spatial-dock {
+      background: rgba(7, 11, 20, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.78), 0 0 22px rgba(16, 185, 129, 0.12);
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: perspective(900px) rotateX(10deg) scale(0.92) translateY(20px); }
+      100% { opacity: 1; transform: perspective(900px) rotateX(0deg) scale(1) translateY(0); }
+    }
+    .modal-spring { animation: modalPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="bg-obsidian text-[#EAE8E3] antialiased selection:bg-gold selection:text-obsidian">
+
+  <!-- Background FX Layers -->
+  <canvas id="spaceCanvas"></canvas>
+  <div class="holodeck-floor"></div>
+  <div class="radar-beam"></div>
+  <div class="radar-sweep"></div>
+
+  <!-- FIXED TOP NASA TELEMETRY BAR -->
+  <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-5 pt-2.5">
+    <div class="max-w-7xl mx-auto rounded-2xl spatial-dock px-3 sm:px-4 py-2 flex items-center justify-between gap-2 relative overflow-hidden">
+      <div id="scrollProgressBar" class="absolute bottom-0 right-0 h-[2px] bg-gradient-to-l from-cyanx via-gold to-doom transition-all duration-150" style="width: 0%;"></div>
+
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyanx via-gold to-doom flex items-center justify-center font-display text-obsidian text-xl shadow-[0_0_14px_rgba(56,189,248,0.45)]">M</span>
+        <div class="leading-tight hidden sm:block">
+          <div class="font-display text-base text-white tracking-wide">مرکز فرماندهی مارول</div>
+          <div class="font-mono text-[10px] text-cyanx-light tracking-widest">SEC: DOOMSDAY // 2026</div>
+        </div>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-4 font-mono text-[11px] text-gray-300">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-doom-light animate-pulse"></span>
+          <span>SYS: ONLINE</span>
+        </div>
+        <div class="text-cyanx-light" id="liveClock">UTC 00:00:00</div>
+        <div id="activeSector" class="px-2 py-0.5 rounded bg-cyanx/10 border border-cyanx/30 text-cyanx-light">SECTOR: HERO</div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="openCmdPalette()" class="px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-cyanx/15 border border-cyanx/30 text-[11px] text-cyanx-light flex items-center gap-1.5 transition" title="جستجوی سریع">
+          <span>⌕</span>
+          <span class="hidden sm:inline font-bold">جستجو</span>
+          <kbd class="font-mono text-[9px] px-1 py-0.5 rounded bg-black/50 text-gray-300 hidden md:inline">Ctrl+K</kbd>
+        </button>
+        <div class="px-2.5 py-1.5 rounded-xl bg-black/45 border border-white/10 text-[11px] flex items-center gap-1.5">
+          <span class="text-gray-400 hidden sm:inline">پیشرفت:</span>
+          <span id="topProgressText" class="font-mono font-bold text-doom-light">0%</span>
+        </div>
+        <button onclick="openBookmarksModal()" class="px-2.5 py-1.5 rounded-xl bg-black/45 hover:bg-gold/15 border border-white/10 text-xs font-semibold text-gray-200 transition flex items-center gap-1.5">
+          <span>🔖</span>
+          <span id="bookmarkCount" class="font-mono bg-crimson text-white text-[10px] rounded-full px-1.5 py-0.5 leading-none font-bold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3D HERO PORTAL STAGE -->
+  <section id="hero" class="stage-3d relative min-h-screen flex items-center justify-center pt-24 pb-28 px-4 z-10 overflow-hidden">
+    <div class="absolute top-1/4 -right-24 w-96 h-96 rounded-full bg-doom/20 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 -left-24 w-96 h-96 rounded-full bg-cyanx/15 blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-6xl w-full mx-auto grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 text-center lg:text-right relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-doom/15 border border-doom-light/40 text-doom-light text-xs font-bold mb-5 shadow-[0_0_24px_rgba(16,185,129,0.22)]">
+          <span class="w-2 h-2 rounded-full bg-doom-light animate-ping"></span>
+          <span>پایگاه داده تاکتیکی سه‌بعدی • شروع از صفر مطلق</span>
+        </div>
+
+        <h1 class="font-display text-5xl sm:text-6xl md:text-7xl leading-[1.15] mb-5">
+          <span class="gold-text drop-shadow-[0_8px_30px_rgba(229,184,92,0.28)]">مارول؛ پیش از</span>
+          <br />
+          <span class="text-white drop-shadow-[0_0_32px_rgba(16,185,129,0.48)]">روز رستاخیز</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-gray-300 leading-8 max-w-xl mx-auto lg:mx-0 mb-8">
+          از هیچ‌چیز خبر نداری؟ اشکالی نداره. تمام داستان رو از ابتدا برات تعریف می‌کنیم.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8">
+          <a href="#character-stage" class="btn-3d-gold font-display text-xl px-8 py-3.5 rounded-2xl">
+            شروع از صفر ←
+          </a>
+          <a href="#chapter-12" class="px-6 py-3.5 rounded-2xl hud-panel text-doom-light font-display text-lg hover:border-doom-light/60 transition">
+            مرور ۱۵ دقیقه‌ای
+          </a>
+        </div>
+
+        <!-- Quick Interactive TOC -->
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-gray-300">
+          <a href="#chapter-1" class="px-3 py-1 rounded-full bg-white/5 hover:bg-cyanx/15 border border-white/10 transition">فصل ۱: مارول</a>
+          <a href="#chapter-4" class="px-3 py-1 rounded-full bg-white/5 hover:bg-cyanx/15 border border-white/10 transition">فصل ۴: سنگ‌ها</a>
+          <a href="#chapter-6" class="px-3 py-1 rounded-full bg-white/5 hover:bg-cyanx/15 border border-white/10 transition">فصل ۶: مولتی‌ورس</a>
+          <a href="#chapter-10" class="px-3 py-1 rounded-full bg-doom/15 hover:bg-doom/25 border border-doom/40 text-doom-light transition">فصل ۱۰: دکتر دوم</a>
+        </div>
+      </div>
+
+      <!-- 3D Portal around image/hero.png -->
+      <div class="lg:col-span-5 flex items-center justify-center relative preserve-3d">
+        <div id="heroPortal" class="relative w-72 sm:w-80 md:w-96 aspect-[4/5] flex items-center justify-center preserve-3d transition-transform duration-200 ease-out">
+          <div class="ring-a absolute -inset-6 sm:-inset-10 rounded-full border-2 border-gold/45 shadow-[0_0_28px_rgba(229,184,92,0.3)] pointer-events-none"></div>
+          <div class="ring-b absolute -inset-10 sm:-inset-16 rounded-full border border-doom-light/40 shadow-[0_0_32px_rgba(16,185,129,0.28)] pointer-events-none"></div>
+
+          <div class="levitate relative w-full h-full rounded-3xl overflow-hidden border border-gold/50 shadow-[0_30px_80px_rgba(0,0,0,0.85),0_0_50px_rgba(16,185,129,0.22)] bg-[#080c14]">
+            <img src="image/hero.png" alt="Avengers: Doomsday" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center gap-3 p-6 text-center bg-gradient-to-b from-[#0a2b1f] via-[#080c14] to-[#1a0a0e]">
+              <div class="w-20 h-20 rounded-full border-2 border-gold/60 flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(16,185,129,0.45)]">⚡</div>
+              <div class="font-display text-xl text-gold-light">پوستر اصلی روز رستاخیز</div>
+              <code class="font-mono text-xs px-2.5 py-1 rounded bg-black/70 text-doom-light border border-doom-light/30" dir="ltr">image/hero.png</code>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20 pointer-events-none"></div>
+            <div class="absolute bottom-4 inset-x-4 text-center">
+              <div class="font-mono text-[11px] text-doom-light font-bold tracking-widest">AVENGERS: DOOMSDAY</div>
+              <div class="text-xs text-gray-200 mt-0.5">اکران: دسامبر ۲۰۲۶</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT ARCHIVE -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-20 pb-36 relative z-10">
+
+    <!-- 3D CHARACTER ARCHIVE (COVERFLOW & GRID) -->
+    <section id="character-stage" class="reveal-3d pt-4">
+      <div class="hud-panel rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-cyanx-light tracking-wider">DATABASE // 21 PROFILES</span>
+            <h2 class="font-display text-3xl sm:text-4xl gold-text mt-1">صحنه سه‌بعدی قهرمانان و شرورها</h2>
+          </div>
+          <div class="flex items-center gap-2 bg-black/50 p-1 rounded-2xl border border-white/10">
+            <button id="btnModeCoverflow" onclick="setCharView('coverflow')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian transition">نمای چرخان</button>
+            <button id="btnModeGrid" onclick="setCharView('grid')" class="px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition">نمای شبکه‌ای</button>
+          </div>
+        </div>
+
+        <div id="factionPills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <div id="coverflowWrapper">
+          <div class="coverflow-stage" id="coverflowStage"></div>
+          <div class="flex items-center justify-center gap-4 mt-2">
+            <button onclick="moveCoverflow(-1)" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-cyanx/20 border border-white/15 hover:border-cyanx text-sm font-bold transition">→ قبلی</button>
+            <div id="coverflowCounter" class="font-mono text-xs font-bold text-gold-light px-3">1 / 21</div>
+            <button onclick="moveCoverflow(1)" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-cyanx/20 border border-white/15 hover:border-cyanx text-sm font-bold transition">بعدی ←</button>
+          </div>
+          <p class="text-center text-[11px] text-gray-400 mt-3">روی کارت مرکزی بزنید تا پرونده تاکتیکی کاملش باز شود.</p>
+        </div>
+
+        <div id="gridWrapper" class="hidden">
+          <input id="charSearch" type="text" placeholder="جستجوی نام شخصیت (مثلاً: لوکی، دوم، رید، ثور...)" class="w-full px-4 py-3 rounded-xl bg-black/55 border border-white/15 focus:border-cyanx outline-none text-sm text-white mb-5 transition" />
+          <div id="encyclopediaGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section id="chapter-1" class="chapter-section reveal-3d" data-chapter="1" data-title="فصل ۱ — مارول چیست؟">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-cyanx-light">SECTOR 01 // ORIGIN</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-white mt-1">فصل ۱ — مارول چیست؟</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleBookmark('ch-1', 'فصل ۱ — مارول چیست؟', '#chapter-1')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs transition">🔖 ذخیره</button>
+            <button onclick="toggleComplete(1)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="1">✓ تمام شد</button>
+          </div>
+        </div>
+        <div class="space-y-4 text-gray-300 leading-8 text-sm sm:text-base">
+          <p>اگر تا به حال هیچ فیلم مارولی ندیده‌ای، همه چیز خیلی ساده‌تر از آن چیزی است که فکر می‌کنی. شرکت <strong class="text-white">مارول کامیکس (Marvel Comics)</strong> ده‌ها سال پیش کتاب‌های مصوری درباره آدم‌هایی با قدرت‌های خارق‌العاده (<strong class="text-gold-light">ابرقهرمانان</strong>) منتشر کرد.</p>
+          <p>از سال ۲۰۰۸، <strong class="text-white">مارول استودیوز</strong> تصمیم گرفت به جای ساخت فیلم‌های جدا از هم، همه این داستان‌ها را در یک دنیای مشترک و به‌هم‌پیوسته به نام <strong class="text-gold-light">دنیای سینمایی مارول (MCU)</strong> بسازد؛ یعنی داستان مرد آهنی، ثور و کاپیتان آمریکا همگی در یک زمین واحد اتفاق می‌افتد و وقتی تهدیدی بزرگ‌تر از توان یک نفر برسد، تیمی به نام <strong class="text-white">انتقام‌جویان (Avengers)</strong> شکل می‌گیرد.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="chapter-2" class="chapter-section reveal-3d" data-chapter="2" data-title="فصل ۲ — معرفی قهرمانان اولیه">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-cyanx-light">SECTOR 02 // AVENGERS</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-white mt-1">فصل ۲ — معرفی قهرمانان اولیه</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleBookmark('ch-2', 'فصل ۲ — قهرمانان اولیه', '#chapter-2')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs transition">🔖 ذخیره</button>
+            <button onclick="toggleComplete(2)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="2">✓ تمام شد</button>
+          </div>
+        </div>
+        <p class="text-sm text-gray-300 leading-8 mb-5">نیک فیوری به عنوان مدیر سازمان شیلد متوجه شد زمین به تنهایی در برابر تهدیدهای فضایی آسیب‌پذیر است؛ بنابراین هفت چهره کلیدی را گرد هم آورد. روی هر کارت (یا نام آن‌ها در متن) بزنید تا پرونده کاملش باز شود:</p>
+        <div id="ch2Cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="chapter-3" class="chapter-section reveal-3d" data-chapter="3" data-title="فصل ۳ — داستان کامل انتقام‌جویان">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-cyanx-light">SECTOR 03 // INFINITY SAGA</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-white mt-1">فصل ۳ — داستان کامل انتقام‌جویان</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleBookmark('ch-3', 'فصل ۳ — داستان کامل انتقام‌جویان', '#chapter-3')" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-xs transition">🔖 ذخیره</button>
+            <button onclick="toggleComplete(3)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="3">✓ تمام شد</button>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm text-gray-300 leading-7">
+          <div class="p-5 rounded-2xl bg-black/50 border border-gold/25"><h3 class="font-display text-xl text-gold-light mb-1.5">۱. نبرد نیویورک (۲۰۱۲)</h3><p>لوکی با ارتش فضایی به نیویورک حمله کرد. نیک فیوری برای اولین بار مرد آهنی، کاپیتان آمریکا، ثور، هالک، بیوه سیاه و هاک‌آی را کنار هم جمع کرد و زمین را نجات دادند.</p></div>
+          <div class="p-5 rounded-2xl bg-black/50 border border-crimson/35"><h3 class="font-display text-xl text-crimson-light mb-1.5">۲. اولتران و جنگ داخلی</h3><p>تونی استارک هوش مصنوعی اولتران را ساخت که شورش کرد. پس از خسارت‌های شهری، اختلاف تونی استارک و استیو راجرز بر سر کنترل دولت‌ها باعث شد تیم از هم بپاشد.</p></div>
+          <div class="p-5 rounded-2xl bg-black/50 border border-purple-500/35"><h3 class="font-display text-xl text-purple-300 mb-1.5">۳. جنگ بی‌نهایت (۲۰۱۸)</h3><p>تانوس هر ۶ سنگ بی‌نهایت را جمع کرد و با یک بشکن نیمی از تمام موجودات زنده کیهان را به خاکستر تبدیل کرد؛ نخستین شکست تاریخی قهرمانان.</p></div>
+          <div class="p-5 rounded-2xl bg-black/50 border border-doom/40"><h3 class="font-display text-xl text-doom-light mb-1.5">۴. پایان بازی (۲۰۱۹)</h3><p>بازماندگان با سفر در زمان همه را برگرداندند؛ بیوه سیاه برای سنگ روح و مرد آهنی برای شکست نهایی تانوس فدا شدند و کاپیتان آمریکا بازنشسته شد.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 — 3D ORBITING INFINITY STONES -->
+    <section id="chapter-4" class="chapter-section reveal-3d" data-chapter="4" data-title="فصل ۴ — تانوس و سنگ‌های اینفینیتی">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-purple-300">SECTOR 04 // ARTIFACTS</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-white mt-1">فصل ۴ — تانوس و ۶ سنگ بی‌نهایت</h2>
+          </div>
+          <button onclick="toggleComplete(4)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="4">✓ تمام شد</button>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="stones-orbit-stage">
+            <div id="stonesOrbitRing" class="stones-orbit-ring"></div>
+            <button onclick="openCharModal('thanos')" class="absolute w-16 h-16 rounded-full bg-gradient-to-br from-purple-700/80 to-black border border-gold/60 flex items-center justify-center font-display text-base text-gold-light shadow-[0_0_30px_rgba(168,85,247,0.45)] hover:scale-110 transition">تانوس</button>
+          </div>
+          <div class="space-y-4">
+            <p class="text-sm text-gray-300 leading-7">تانوس معتقد بود منابع کیهان محدود است و باید نیمی از جمعیت را حذف کند. برای این کار به ۶ سنگ باستانی نیاز داشت. روی هر سنگ بزنید:</p>
+            <div id="stonesButtons" class="flex flex-wrap gap-2"></div>
+            <div id="stoneDetailPanel" class="rounded-2xl p-5 bg-black/60 border border-white/15 transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="chapter-5" class="chapter-section reveal-3d" data-chapter="5" data-title="فصل ۵ — اتفاقات پس از Endgame">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-cyanx-light">SECTOR 05 // AFTERMATH</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-white mt-1">فصل ۵ — اتفاقات پس از Endgame</h2>
+          </div>
+          <button onclick="toggleComplete(5)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="5">✓ تمام شد</button>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm text-gray-300 leading-7">
+          <div class="p-4 rounded-2xl bg-black/45 border border-white/10"><strong class="text-gold-light block mb-1">🛡️ میراث قهرمانان قدیمی</strong>پس از فداکاری مرد آهنی و بازنشستگی کاپیتان آمریکا، نسل جدیدی از قهرمانان وارد صحنه شدند و سم ویلسون سپر جدید را به دست گرفت.</div>
+          <div class="p-4 rounded-2xl bg-black/45 border border-white/10"><strong class="text-purple-300 block mb-1">🌀 آغاز حماسه مولتی‌ورس</strong>حوادث زندگی لوکی، دکتر استرنج و اسکارلت ویچ مرز میان دنیاهای موازی را شکست و خطر برخورد دنیاها (اینکرشن) را ایجاد کرد.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 — MULTIVERSE -->
+    <section id="chapter-6" class="chapter-section reveal-3d" data-chapter="6" data-title="فصل ۶ — مولتی‌ورس از صفر">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-doom-light">SECTOR 06 // MULTIVERSE</span>
+            <h2 class="font-display text-3xl sm:text-4xl text-white mt-1">فصل ۶ — مولتی‌ورس از صفر</h2>
+          </div>
+          <button onclick="toggleComplete(6)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="6">✓ تمام شد</button>
+        </div>
+        <p class="text-sm text-gray-300 leading-8 mb-5">هر تصمیمی در زمان می‌تواند یک خط زمانی موازی (<strong class="text-gold-light">شاخه</strong>) بسازد. به مجموعه بی‌شمار دنیاهای موازی <strong class="text-white">مولتی‌ورس</strong> و به نسخه‌های متفاوت هر شخصیت در این دنیاها <strong class="text-cyanx-light">واریانت</strong> می‌گویند. سازمان <strong class="text-white">TVA</strong> قبلاً برای جلوگیری از جنگ، شاخه‌ها را هرس می‌کرد، اما اکنون لوکی خودش نگهبان تمام این شاخه‌هاست.</p>
+        <div class="rounded-2xl bg-[#05070c] border border-cyanx/25 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-mono text-xs font-bold text-cyanx-light">SIMULATOR // TIMELINE BRANCHING</span>
+            <div class="flex gap-2">
+              <button onclick="spawnBranch()" class="px-3.5 py-1.5 rounded-xl bg-doom text-obsidian font-bold text-xs hover:bg-doom-light transition">+ شاخه جدید</button>
+              <button onclick="resetBranches()" class="px-3 py-1.5 rounded-xl bg-white/10 text-gray-200 text-xs hover:bg-white/20 transition">بازنشانی</button>
+            </div>
+          </div>
+          <svg id="multiverseSvg" viewBox="0 0 800 220" class="w-full h-auto rounded-xl bg-black/50"></svg>
+          <p id="branchInfoText" class="font-mono text-xs text-gray-400 mt-2 text-center"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section id="chapter-7" class="chapter-section reveal-3d" data-chapter="7" data-title="فصل ۷ — شخصیت‌های مولتی‌ورس">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 class="font-display text-3xl sm:text-4xl text-white">فصل ۷ — شخصیت‌های مهم مولتی‌ورس</h2>
+          <button onclick="toggleComplete(7)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="7">✓ تمام شد</button>
+        </div>
+        <div id="ch7Cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section id="chapter-8" class="chapter-section reveal-3d" data-chapter="8" data-title="فصل ۸ — چهار شگفت‌انگیز">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 class="font-display text-3xl sm:text-4xl text-white">فصل ۸ — چهار شگفت‌انگیز</h2>
+          <button onclick="toggleComplete(8)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="8">✓ تمام شد</button>
+        </div>
+        <p class="text-sm text-gray-300 leading-8 mb-5">چهار شگفت‌انگیز اولین خانواده ابرقهرمانی مارول هستند که در یک دنیای رترو-آینده‌نگرانه جدا زندگی می‌کنند. رید ریچاردز، سو استورم، جانی استورم و بن گریم بر اثر یک مأموریت فضایی قدرت‌های خود را به دست آوردند.</p>
+        <div id="ch8Cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 -->
+    <section id="chapter-9" class="chapter-section reveal-3d" data-chapter="9" data-title="فصل ۹ — مردان ایکس">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 class="font-display text-3xl sm:text-4xl text-white">فصل ۹ — مردان ایکس (X-Men)</h2>
+          <button onclick="toggleComplete(9)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="9">✓ تمام شد</button>
+        </div>
+        <p class="text-sm text-gray-300 leading-8 mb-5"><strong class="text-gold-light">میوتنت‌ها (جهش‌یافته‌ها)</strong> انسان‌هایی هستند که از بدو تولد با ژن قدرت (X) به دنیا می‌آیند. تضاد فکری بین پروفسور ایکس (طرفدار صلح و همزیستی) و مگنیتو (طرفدار برتری جهش‌یافته‌ها) محور اصلی این دنیاست و حضور آن‌ها در روز رستاخیز اهمیت تاریخی دارد.</p>
+        <div id="ch9Cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 — DOCTOR DOOM -->
+    <section id="chapter-10" class="chapter-section reveal-3d" data-chapter="10" data-title="فصل ۱۰ — دکتر دوم">
+      <div class="glass-doom-3d rounded-3xl p-6 sm:p-10 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="font-mono text-[11px] text-doom-light tracking-wider">CRITICAL DOSSIER // OMEGA THREAT</span>
+            <h2 class="font-display text-3xl sm:text-4xl doom-text mt-1">فصل ۱۰ — دکتر دوم (Doctor Doom)</h2>
+          </div>
+          <button onclick="toggleComplete(10)" class="complete-btn px-3 py-1.5 rounded-xl bg-doom/20 border border-doom-light/50 text-doom-light text-xs font-bold transition" data-ch="10">✓ تمام شد</button>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 items-center">
+          <div class="tilt-card rounded-2xl p-2 bg-gradient-to-tr from-doom via-gold to-doom-light shadow-[0_0_45px_rgba(16,185,129,0.35)]">
+            <div class="w-full h-72 rounded-xl overflow-hidden bg-[#061812] relative">
+              <img src="image/21.png" alt="دکتر دوم" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div style="display:none;" class="w-full h-full flex-col items-center justify-center gap-2 p-4 text-center">
+                <span class="font-display text-4xl text-doom-light">DD</span>
+                <code class="font-mono text-xs px-2 py-0.5 rounded bg-black/70 text-gold-light" dir="ltr">image/21.png</code>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-2 space-y-4 text-sm sm:text-base text-gray-200 leading-8">
+            <p><strong class="text-white">ویکتور فون دوم</strong> حاکم کشور لتوریا، نابغه علم و استاد جادو است. او خطرناک‌ترین دشمن تاریخی رید ریچاردز و چهار شگفت‌انگیز است و تهدید اصلی فیلم روز رستاخیز محسوب می‌شود.</p>
+            <div class="p-4 rounded-2xl bg-black/55 border border-gold/45">
+              <strong class="text-gold-light block mb-1">⚠️ شفاف‌سازی مهم درباره رابرت داونی جونیور:</strong>
+              اینکه رابرت داونی جونیور (بازیگر قبلی مرد آهنی) نقش دکتر دوم را بازی می‌کند، <strong class="text-crimson-light">به این معنی نیست که دکتر دوم همان تونی استارک است</strong>. مارول رسماً او را به عنوان «ویکتور فون دوم» معرفی کرده است.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 11 -->
+    <section id="chapter-11" class="chapter-section reveal-3d" data-chapter="11" data-title="فصل ۱۱ — پرونده Doomsday">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="font-display text-3xl sm:text-4xl text-white">فصل ۱۱ — پرونده Avengers: Doomsday</h2>
+          <button onclick="toggleComplete(11)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="11">✓ تمام شد</button>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4 mb-4 text-sm">
+          <div class="p-4 rounded-2xl bg-black/50 border border-gold/30"><span class="text-xs text-gray-400 block">تاریخ اکران رسمی</span><strong class="font-display text-xl text-gold-light">۱۸ دسامبر ۲۰۲۶</strong></div>
+          <div class="p-4 rounded-2xl bg-black/50 border border-cyanx/30"><span class="text-xs text-gray-400 block">کارگردانان</span><strong class="font-display text-xl text-white">برادران روسو</strong></div>
+          <div class="p-4 rounded-2xl bg-black/50 border border-doom/40"><span class="text-xs text-gray-400 block">شرور اصلی</span><strong class="font-display text-xl text-doom-light">دکتر دوم (RDJ)</strong></div>
+        </div>
+        <p class="text-sm text-gray-300 leading-8">بر اساس اطلاعات رسمی تا دسامبر ۲۰۲۶، در این رویداد تاریخی انتقام‌جویان، چهار شگفت‌انگیز و مردان ایکس (از جمله پروفسور ایکس و مگنیتو) در یک داستان مشترک مقابل دکتر دوم قرار می‌گیرند. هیچ شایعه یا اسپویلی در این پرونده گنجانده نشده است.</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 12 -->
+    <section id="chapter-12" class="chapter-section reveal-3d" data-chapter="12" data-title="فصل ۱۲ — آمادگی نهایی">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h2 class="font-display text-3xl sm:text-4xl text-white">فصل ۱۲ — آمادگی نهایی</h2>
+          <button onclick="toggleComplete(12)" class="complete-btn px-3 py-1.5 rounded-xl bg-gold/15 border border-gold/40 text-gold-light text-xs font-bold transition" data-ch="12">✓ تمام شد</button>
+        </div>
+        <div class="rounded-2xl p-6 bg-gradient-to-l from-crimson/20 via-black/70 to-doom/20 border border-gold/45">
+          <h3 class="font-display text-2xl gold-text mb-3">اگر فقط ۱۵ دقیقه وقت داری، این مطالب را بخوان:</h3>
+          <ul class="space-y-2.5 text-sm text-gray-200 leading-7 list-disc list-inside">
+            <li><strong>مارول:</strong> دنیای سینمایی به‌هم‌پیوسته‌ای از ابرقهرمانان.</li>
+            <li><strong>قهرمانان قبلی:</strong> مرد آهنی و بیوه سیاه در نبرد با تانوس فدا شدند؛ کاپیتان آمریکا بازنشسته شد.</li>
+            <li><strong>مولتی‌ورس:</strong> وجود بی‌شمار دنیای موازی که لوکی اکنون نگهبان آن‌هاست.</li>
+            <li><strong>گروه‌های جدید:</strong> چهار شگفت‌انگیز (خانواده دانشمندان) و مردان ایکس (جهش‌یافته‌ها).</li>
+            <li><strong>دکتر دوم:</strong> ویکتور فون دوم با بازی رابرت داونی جونیور (متفاوت از تونی استارک).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATIONSHIP SVG MAP -->
+    <section id="relationships" class="reveal-3d">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <h2 class="font-display text-3xl gold-text mb-2">🕸️ نقشه تعاملی روابط شخصیت‌ها</h2>
+        <p class="text-xs text-gray-400 mb-4">روی هر دایره بزنید تا پرونده کامل آن شخصیت باز شود.</p>
+        <div class="rounded-2xl bg-[#05080f] border border-cyanx/25 p-3 overflow-x-auto">
+          <svg viewBox="0 0 820 300" class="w-full min-w-[600px] h-auto">
+            <!-- Lines -->
+            <line x1="410" y1="150" x2="180" y2="75" stroke="#38bdf8" stroke-width="2" opacity="0.55" />
+            <line x1="410" y1="150" x2="180" y2="225" stroke="#e5b85c" stroke-width="2" opacity="0.55" />
+            <line x1="410" y1="150" x2="640" y2="75" stroke="#10b981" stroke-width="2.5" opacity="0.7" />
+            <line x1="410" y1="150" x2="640" y2="225" stroke="#a855f7" stroke-width="2" opacity="0.55" />
+            <line x1="640" y1="75" x2="640" y2="225" stroke="#f87171" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.5" />
+            <!-- Clickable Nodes -->
+            <g onclick="openCharModal('doom')" class="cursor-pointer"><circle cx="410" cy="150" r="40" fill="#064e3b" stroke="#34d399" stroke-width="3" /><text x="410" y="155" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">دکتر دوم</text></g>
+            <g onclick="openCharModal('iron-man')" class="cursor-pointer"><circle cx="180" cy="75" r="32" fill="#7f1d1d" stroke="#fde09b" stroke-width="2" /><text x="180" y="80" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">مرد آهنی</text></g>
+            <g onclick="openCharModal('cap')" class="cursor-pointer"><circle cx="180" cy="225" r="32" fill="#1e3a8a" stroke="#7dd3fc" stroke-width="2" /><text x="180" y="230" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">کاپیتان آمریکا</text></g>
+            <g onclick="openCharModal('reed')" class="cursor-pointer"><circle cx="640" cy="75" r="32" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2" /><text x="640" y="80" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">رید ریچاردز</text></g>
+            <g onclick="openCharModal('xavier')" class="cursor-pointer"><circle cx="640" cy="225" r="32" fill="#78350f" stroke="#fde09b" stroke-width="2" /><text x="640" y="230" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">پروفسور ایکس</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="reveal-3d">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <h2 class="font-display text-3xl gold-text mb-4">⏳ خط زمانی تعاملی رویدادها</h2>
+        <div id="timelineList" class="space-y-3 border-r-2 border-gold/40 pr-5"></div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz" class="reveal-3d">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <h2 class="font-display text-3xl gold-text mb-4">🏆 آزمون نهایی سه‌بعدی</h2>
+        <div id="quizContainer" class="space-y-4"></div>
+        <div id="quizResult" class="hidden mt-5 p-5 rounded-2xl bg-doom/15 border border-doom-light/45 text-center modal-spring"></div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY -->
+    <section id="glossary" class="reveal-3d">
+      <div class="hud-panel rounded-3xl p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 class="font-display text-3xl gold-text">📖 واژه‌نامه فارسی مارول</h2>
+          <input id="glossarySearch" type="text" placeholder="جستجو در واژه‌نامه..." class="px-3.5 py-2 rounded-xl bg-black/50 border border-white/15 focus:border-cyanx outline-none text-xs text-white" />
+        </div>
+        <div id="glossaryGrid" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FLOATING BOTTOM 3D SPATIAL DOCK -->
+  <nav class="fixed bottom-3 inset-x-0 z-40 flex justify-center px-3 pointer-events-none">
+    <div class="pointer-events-auto spatial-dock rounded-2xl px-2.5 py-2 flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full">
+      <a href="#hero" class="px-3 py-1.5 rounded-xl text-xs font-bold text-gray-200 hover:bg-cyanx/20 hover:text-cyanx-light whitespace-nowrap transition">خانه</a>
+      <a href="#character-stage" class="px-3 py-1.5 rounded-xl text-xs font-bold text-gray-200 hover:bg-cyanx/20 hover:text-cyanx-light whitespace-nowrap transition">آرشیو</a>
+      <a href="#chapter-6" class="px-3 py-1.5 rounded-xl text-xs font-bold text-gray-200 hover:bg-cyanx/20 hover:text-cyanx-light whitespace-nowrap transition">مولتی‌ورس</a>
+      <a href="#chapter-10" class="px-3 py-1.5 rounded-xl text-xs font-bold text-doom-light hover:bg-doom/20 whitespace-nowrap transition">دکتر دوم</a>
+      <a href="#timeline" class="px-3 py-1.5 rounded-xl text-xs font-bold text-gray-200 hover:bg-cyanx/20 hover:text-cyanx-light whitespace-nowrap transition">خط زمانی</a>
+      <a href="#quiz" class="px-3 py-1.5 rounded-xl text-xs font-bold text-gold-light hover:bg-gold/20 whitespace-nowrap transition">آزمون</a>
+      <a href="#glossary" class="px-3 py-1.5 rounded-xl text-xs font-bold text-gray-200 hover:bg-cyanx/20 hover:text-cyanx-light whitespace-nowrap transition">واژه‌نامه</a>
+    </div>
+  </nav>
+
+  <!-- QUICK SEARCH COMMAND PALETTE (Ctrl+K) -->
+  <div id="cmdPalette" onclick="if(event.target===this) closeCmdPalette()" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4 bg-black/80 backdrop-blur-md">
+    <div class="hud-panel rounded-2xl max-w-lg w-full p-4 modal-spring">
+      <div class="flex items-center gap-2 border-b border-cyanx/25 pb-3 mb-3">
+        <span class="text-cyanx-light">⌕</span>
+        <input id="cmdInput" type="text" placeholder="نام شخصیت یا شماره فصل را تایپ کنید..." class="w-full bg-transparent outline-none text-sm text-white placeholder-gray-400" />
+        <button onclick="closeCmdPalette()" class="text-xs font-mono text-gray-400 hover:text-white px-2 py-0.5 rounded bg-white/5">ESC</button>
+      </div>
+      <div id="cmdResults" class="max-h-72 overflow-y-auto space-y-1.5 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- 3D TACTICAL CHARACTER DOSSIER MODAL -->
+  <div id="charModal" onclick="if(event.target===this) closeCharModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="hud-panel rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative modal-spring">
+      <button onclick="closeCharModal()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-white/10 hover:bg-cyanx/25 border border-white/15 flex items-center justify-center text-white transition">✕</button>
+      <div id="charModalContent"></div>
+    </div>
+  </div>
+
+  <!-- BOOKMARKS MODAL -->
+  <div id="bookmarksModal" onclick="if(event.target===this) closeBookmarksModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="hud-panel rounded-3xl max-w-md w-full p-6 relative modal-spring">
+      <button onclick="closeBookmarksModal()" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">✕</button>
+      <h3 class="font-display text-2xl gold-text mb-4">🔖 بخش‌های ذخیره‌شده</h3>
+      <div id="bookmarksList" class="space-y-2 text-sm"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================
+       DATA — ALL 21 CHARACTERS (EXACT image/1.png..21.png)
+    ===================================================== */
+    const CHARACTERS = [
+      { id: 'iron-man', img: 'image/1.png', name: 'مرد آهنی', en: 'Iron Man / Tony Stark', group: 'انتقام‌جویان اولیه', color: '#C41E3A', accent: '#fde09b', initials: 'IM', role: 'نابغه و مخترع تیم', origin: 'تونی استارک اسلحه‌ساز میلیاردر بود که پس از اسارت، زره پرنده آهنی ساخت و تصمیم گرفت محافظ زمین شود.', powers: 'زره فوق‌پیشرفته، پرواز و سلاح‌های انرژی.', fate: 'در پایان Endgame برای شکست تانوس فدا شد.', power: 88, intel: 98, combat: 82 },
+      { id: 'cap', img: 'image/2.png', name: 'کاپیتان آمریکا', en: 'Steve Rogers', group: 'انتقام‌جویان اولیه', color: '#1D4ED8', accent: '#f87171', initials: 'CA', role: 'رهبر اخلاقی تیم', origin: 'سرباز فداکاری در جنگ جهانی دوم که با سرم ابرسرباز به قدرت خارق‌العاده رسید.', powers: 'استقامت عالی، تاکتیک و سپر وایبرانیوم.', fate: 'پس از Endgame بازنشسته شد.', power: 78, intel: 80, combat: 96 },
+      { id: 'thor', img: 'image/3.png', name: 'ثور', en: 'Thor Odinson', group: 'انتقام‌جویان اولیه', color: '#2563EB', accent: '#E5E7EB', initials: 'TH', role: 'خدای رعد از آزگارد', origin: 'شاهزاده جنگجوی آزگارد که با فروتنی به مدافع زمین تبدیل شد.', powers: 'کنترل رعدوبرق، جاودانگی نسبی و تبر استورم‌بریکر.', fate: 'زنده است و در کیهان فعال است.', power: 95, intel: 72, combat: 94 },
+      { id: 'hulk', img: 'image/4.png', name: 'هالک', en: 'Bruce Banner', group: 'انتقام‌جویان اولیه', color: '#15803D', accent: '#86EFAC', initials: 'HK', role: 'قدرتمندترین عضله تیم', origin: 'دانشمندی که بر اثر پرتو گاما هنگام خشم به غول سبز تبدیل می‌شود.', powers: 'قدرت بدنی تقریباً نامحدود و نبوغ علمی.', fate: 'زنده است (ترکیب هوش بنر و قدرت هالک).', power: 96, intel: 91, combat: 85 },
+      { id: 'widow', img: 'image/5.png', name: 'بیوه سیاه', en: 'Natasha Romanoff', group: 'انتقام‌جویان اولیه', color: '#991B1B', accent: '#9CA3AF', initials: 'BW', role: 'جاسوس و مبارز مرگبار', origin: 'مأمور مخفی سابق که برای جبران گذشته به انتقام‌جویان پیوست.', powers: 'رزمی‌کار و جاسوس حرفه‌ای.', fate: 'در Endgame برای سنگ روح فدا شد.', power: 68, intel: 88, combat: 95 },
+      { id: 'hawkeye', img: 'image/6.png', name: 'هاک‌آی', en: 'Clint Barton', group: 'انتقام‌جویان اولیه', color: '#581C87', accent: '#D8B4FE', initials: 'HE', role: 'کماندار بی‌خطا', origin: 'مأمور وفادار شیلد و پدر خانواده که قلب انسانی تیم است.', powers: 'دقت مطلق در تیراندازی.', fate: 'زنده است.', power: 64, intel: 78, combat: 91 },
+      { id: 'fury', img: 'image/7.png', name: 'نیک فیوری', en: 'Nick Fury', group: 'انتقام‌جویان اولیه', color: '#374151', accent: '#e5b85c', initials: 'NF', role: 'معمار انتقام‌جویان', origin: 'مدیر سابق سازمان اطلاعاتی شیلد.', powers: 'استراتژیست و جاسوس بی‌رقیب.', fate: 'زنده است.', power: 60, intel: 94, combat: 80 },
+      { id: 'thanos', img: 'image/8.png', name: 'تانوس', en: 'Thanos', group: 'تانوس و مولتی‌ورس', color: '#6D28D9', accent: '#e5b85c', initials: 'TN', role: 'شرور حماسه بی‌نهایت', origin: 'جنگجوی سیاره تایتان با ایدئولوژی حذف نیمی از جمعیت کیهان.', powers: 'قدرت عظیم و دستکش بی‌نهایت.', fate: 'در Endgame شکست خورد و از بین رفت.', power: 97, intel: 90, combat: 92 },
+      { id: 'loki', img: 'image/9.png', name: 'لوکی', en: 'Loki Laufeyson', group: 'تانوس و مولتی‌ورس', color: '#10b981', accent: '#fde09b', initials: 'LK', role: 'نگهبان خط‌های زمانی', origin: 'برادر ناتنی ثور که پس از مسیری طولانی به ناجی مولتی‌ورس تبدیل شد.', powers: 'جادوی فریب و کنترل شاخه‌های زمان.', fate: 'در تخت‌گاه زمان تمام خط‌های زمانی را زنده نگه می‌دارد.', power: 94, intel: 92, combat: 82 },
+      { id: 'strange', img: 'image/10.png', name: 'دکتر استرنج', en: 'Stephen Strange', group: 'تانوس و مولتی‌ورس', color: '#9b111e', accent: '#fde09b', initials: 'DS', role: 'استاد جادوهای عرفانی', origin: 'جراح نابغه‌ای که پس از تصادف در کامارتاج جادو آموخت.', powers: 'باز کردن پورتال و جادوی مولتی‌ورس.', fate: 'زنده است و در حال مهار اینکرشن‌ها.', power: 93, intel: 95, combat: 76 },
+      { id: 'wanda', img: 'image/11.png', name: 'اسکارلت ویچ', en: 'Wanda Maximoff', group: 'تانوس و مولتی‌ورس', color: '#B91C1C', accent: '#FCA5A5', initials: 'SW', role: 'جادوگر واقعیت‌ساز', origin: 'متأثر از جادوی آشوب و یکی از قدرتمندترین موجودات مارول.', powers: 'تغییر کامل واقعیت و کنترل ذهن.', fate: 'وضعیتش مبهم است.', power: 98, intel: 80, combat: 78 },
+      { id: 'america', img: 'image/12.png', name: 'آمریکا چاوز', en: 'America Chavez', group: 'تانوس و مولتی‌ورس', color: '#2563EB', accent: '#F43F5E', initials: 'AC', role: 'مسافر بین‌جهانی', origin: 'جوانی با توانایی منحصربه‌فرد باز کردن پورتال ستاره‌ای.', powers: 'سفر میان دنیاهای موازی.', fate: 'در حال آموزش در کامارتاج.', power: 84, intel: 70, combat: 78 },
+      { id: 'reed', img: 'image/13.png', name: 'رید ریچاردز', en: 'Mister Fantastic', group: 'چهار شگفت‌انگیز', color: '#1E40AF', accent: '#60A5FA', initials: 'RR', role: 'نابغه علمی', origin: 'رهبر چهار شگفت‌انگیز (First Steps) و باهوش‌ترین ذهن دنیا.', powers: 'کشسانی بدن و نبوغ بی‌رقیب علمی.', fate: 'رقیب اصلی دکتر دوم.', power: 82, intel: 99, combat: 74 },
+      { id: 'sue', img: 'image/14.png', name: 'سو استورم', en: 'Invisible Woman', group: 'چهار شگفت‌انگیز', color: '#0284C7', accent: '#BAE6FD', initials: 'SS', role: 'قلب و سپر خانواده', origin: 'همسر رید و دانشمند کلیدی تیم چهار شگفت‌انگیز.', powers: 'نامرئی شدن و ساخت میدان‌های نیروی شکست‌ناپذیر.', fate: 'عضو فعال.', power: 88, intel: 88, combat: 80 },
+      { id: 'johnny', img: 'image/15.png', name: 'جانی استورم', en: 'Human Torch', group: 'چهار شگفت‌انگیز', color: '#EA580C', accent: '#FDE047', initials: 'JS', role: 'شعله پرسرعت', origin: 'برادر کوچک‌تر سو با روحیه پرانرژی.', powers: 'تبدیل به آتش و پرواز فراصوت.', fate: 'عضو فعال.', power: 86, intel: 72, combat: 80 },
+      { id: 'ben', img: 'image/16.png', name: 'بن گریم', en: 'The Thing', group: 'چهار شگفت‌انگیز', color: '#B45309', accent: '#FCD34D', initials: 'BG', role: 'قدرت فیزیکی تیم', origin: 'خلبان وفادار و دوست صمیمی رید با پوست سنگی.', powers: 'قدرت و مقاومت سنگی بسیار بالا.', fate: 'عضو فعال.', power: 90, intel: 75, combat: 88 },
+      { id: 'xavier', img: 'image/17.png', name: 'پروفسور ایکس', en: 'Charles Xavier', group: 'مردان ایکس', color: '#B45309', accent: '#fde09b', initials: 'PX', role: 'بنیان‌گذار مردان ایکس', origin: 'تله‌پات قدرتمند و حامی صلح میان انسان‌ها و جهش‌یافته‌ها.', powers: 'خواندن و کنترل ذهن.', fate: 'بازگشت تأییدشده در Doomsday.', power: 90, intel: 97, combat: 55 },
+      { id: 'magneto', img: 'image/18.png', name: 'مگنیتو', en: 'Erik Lehnsherr', group: 'مردان ایکس', color: '#7F1D1D', accent: '#C084FC', initials: 'MG', role: 'رهبر رادیکال جهش‌یافته‌ها', origin: 'دوست و رقیب قدیمی پروفسور ایکس.', powers: 'کنترل کامل فلزات و میدان‌های مغناطیسی.', fate: 'بازگشت تأییدشده در Doomsday.', power: 94, intel: 91, combat: 82 },
+      { id: 'mystique', img: 'image/19.png', name: 'میستیک', en: 'Raven Darkhölme', group: 'مردان ایکس', color: '#1D4ED8', accent: '#FACC15', initials: 'MY', role: 'استاد تغییر شکل', origin: 'جهش‌یافته مرموز و جنگجوی زیرک.', powers: 'تغییر ظاهر کامل به هر فردی.', fate: 'از چهره‌های مهم X-Men.', power: 72, intel: 86, combat: 90 },
+      { id: 'cyclops', img: 'image/20.png', name: 'سایکلاپس', en: 'Scott Summers', group: 'مردان ایکس', color: '#9b111e', accent: '#fde09b', initials: 'CY', role: 'فرمانده میدانی', origin: 'شاگرد اول و رهبر تاکتیکی پروفسور ایکس.', powers: 'شلیک پرتوهای انرژی قدرتمند از چشم.', fate: 'عضو اصلی X-Men.', power: 84, intel: 85, combat: 88 },
+      { id: 'doom', img: 'image/21.png', name: 'دکتر دوم', en: 'Victor von Doom (RDJ)', group: 'دکتر دوم', color: '#10b981', accent: '#34d399', initials: 'DD', role: 'شرور اصلی Doomsday', origin: 'حاکم لتوریا، نابغه علم و جادو (رسماً متفاوت از تونی استارک).', powers: 'زره فوق‌پیشرفته، جادوی سیاه و نبوغ استراتژیک بی‌نظیر.', fate: 'تهدید محوری فیلم Avengers: Doomsday.', power: 98, intel: 99, combat: 90 }
+    ];
+
+    const CHAR_ALIASES = [
+      { id: 'iron-man', terms: ['مرد آهنی', 'تونی استارک', 'Iron Man', 'Tony Stark'] },
+      { id: 'cap', terms: ['کاپیتان آمریکا', 'استیو راجرز', 'Captain America', 'Steve Rogers'] },
+      { id: 'thor', terms: ['ثور', 'Thor'] },
+      { id: 'hulk', terms: ['هالک', 'بروس بنر', 'Hulk', 'Bruce Banner'] },
+      { id: 'widow', terms: ['بیوه سیاه', 'ناتاشا رومانوف', 'ناتاشا', 'Black Widow', 'Natasha'] },
+      { id: 'hawkeye', terms: ['هاک‌آی', 'کلینت بارتون', 'کلینت', 'Hawkeye'] },
+      { id: 'fury', terms: ['نیک فیوری', 'Nick Fury'] },
+      { id: 'thanos', terms: ['تانوس', 'Thanos'] },
+      { id: 'loki', terms: ['لوکی', 'Loki'] },
+      { id: 'strange', terms: ['دکتر استرنج', 'Doctor Strange'] },
+      { id: 'wanda', terms: ['اسکارلت ویچ', 'واندا ماکسیموف', 'واندا', 'Scarlet Witch', 'Wanda'] },
+      { id: 'america', terms: ['آمریکا چاوز', 'America Chavez'] },
+      { id: 'reed', terms: ['رید ریچاردز', 'آقای شگفت‌انگیز', 'Reed Richards', 'Mister Fantastic'] },
+      { id: 'sue', terms: ['سو استورم', 'زن نامرئی', 'Sue Storm'] },
+      { id: 'johnny', terms: ['جانی استورم', 'مشعل انسانی', 'Johnny Storm'] },
+      { id: 'ben', terms: ['بن گریم', 'Ben Grimm', 'The Thing'] },
+      { id: 'xavier', terms: ['پروفسور ایکس', 'چارلز اگزاویر', 'Professor X', 'Charles Xavier'] },
+      { id: 'magneto', terms: ['مگنیتو', 'اریک لنشر', 'Magneto'] },
+      { id: 'mystique', terms: ['میستیک', 'Mystique'] },
+      { id: 'cyclops', terms: ['سایکلاپس', 'اسکات سامرز', 'Cyclops'] },
+      { id: 'doom', terms: ['دکتر دوم', 'ویکتور فون دوم', 'Doctor Doom', 'Victor von Doom'] }
+    ];
+
+    const STONES = [
+      { id: 'space', name: 'فضا', color: '#38BDF8', desc: 'جابه‌جایی فوری بین هر دو نقطه در کیهان (تسرکت).' },
+      { id: 'mind', name: 'ذهن', color: '#FACC15', desc: 'کنترل ذهن و آگاهی؛ منشأ هوش ویژن.' },
+      { id: 'reality', name: 'واقعیت', color: '#EF4444', desc: 'تغییر قوانین فیزیکی و شکل ماده.' },
+      { id: 'power', name: 'قدرت', color: '#A855F7', desc: 'انرژی تخریب‌گر عظیم در مقیاس سیاره‌ای.' },
+      { id: 'time', name: 'زمان', color: '#22C55E', desc: 'عقب و جلو بردن زمان؛ در اختیار دکتر استرنج.' },
+      { id: 'soul', name: 'روح', color: '#F97316', desc: 'مرموزترین سنگ که بهایش فدا کردن عزیزترین کس است.' }
+    ];
+
+    const TIMELINE = [
+      { year: '۲۰۰۸', title: 'تولد دنیای سینمایی مارول با مرد آهنی' },
+      { year: '۲۰۱۲', title: 'نبرد نیویورک و تشکیل انتقام‌جویان' },
+      { year: '۲۰۱۹', title: 'Endgame و فداکاری مرد آهنی' },
+      { year: '۲۰۲۱–۲۰۲۳', title: 'باز شدن مولتی‌ورس و نگهبانی لوکی' },
+      { year: '۲۰۲۵', title: 'معرفی چهار شگفت‌انگیز (First Steps)' },
+      { year: 'دسامبر ۲۰۲۶', title: 'اکران Avengers: Doomsday' }
+    ];
+
+    const QUIZ = [
+      { q: 'چرا رابرت داونی جونیور نقش دکتر دوم را بازی می‌کند؟', opts: ['او همان تونی استارک شرور است', 'او رسماً نقش ویکتور فون دوم را دارد و متفاوت از تونی استارک است'], ans: 1, exp: 'مارول رسماً تأیید کرده او ویکتور فون دوم است و نه مرد آهنی (تونی استارک).' },
+      { q: 'نگهبان فعلی شاخه‌های مولتی‌ورس کیست؟', opts: ['لوکی', 'تانوس'], ans: 0, exp: 'لوکی در پایان سریالش تمام خط‌های زمانی را زنده نگه می‌دارد.' },
+      { q: 'تفاوت اصلی مردان ایکس چیست؟', opts: ['با ژن قدرت (میوتنت) متولد می‌شوند', 'زره فضایی دارند'], ans: 0, exp: 'میوتنت‌ها به صورت ذاتی با ژن ایکس به دنیا می‌آیند و رهبرشان پروفسور ایکس است.' },
+      { q: 'چه کسی در Endgame برای به دست آوردن سنگ روح فدا شد؟', opts: ['بیوه سیاه (ناتاشا)', 'کاپیتان آمریکا (استیو راجرز)'], ans: 0, exp: 'بیوه سیاه خود را فدا کرد تا تیم بتواند سنگ روح را به دست آورد.' },
+      { q: 'دشمن تاریخی رید ریچاردز و گروه چهار شگفت‌انگیز کیست؟', opts: ['دکتر دوم', 'هاک‌آی'], ans: 0, exp: 'دکتر دوم (ویکتور فون دوم) بزرگ‌ترین رقیب علمی و دشمن رید ریچاردز است.' }
+    ];
+
+    const GLOSSARY = [
+      { term: 'مولتی‌ورس (Multiverse)', def: 'مجموعه‌ای از بی‌شمار دنیای موازی در کنار هم.' },
+      { term: 'واریانت (Variant)', def: 'نسخه متفاوتی از یک شخصیت در دنیای موازی.' },
+      { term: 'اینکرشن (Incursion)', def: 'برخورد دو دنیای موازی با خطر نابودی کامل.' },
+      { term: 'میوتنت (جهش‌یافته)', def: 'انسانی که با ژن قدرت (X) به دنیا می‌آید.' },
+      { term: 'TVA', def: 'سازمان ناظر بر خط زمانی که شاخه‌های اضافه را کنترل می‌کرد.' }
+    ];
+
+    /* =====================================================
+       STATE (LOCAL STORAGE)
+    ===================================================== */
+    let completed = JSON.parse(localStorage.getItem('mcu_doom_done') || '[]');
+    let bookmarks = JSON.parse(localStorage.getItem('mcu_doom_bm') || '[]');
+    let activeFaction = 'همه';
+    let cfIndex = 0;
+    let branchCount = 2;
+
+    function toggleComplete(ch) {
+      completed = completed.includes(ch) ? completed.filter(x => x !== ch) : [...completed, ch];
+      localStorage.setItem('mcu_doom_done', JSON.stringify(completed));
+      updateUI();
+    }
+    function toggleBookmark(id, title, href) {
+      const exists = bookmarks.some(b => b.id === id);
+      bookmarks = exists ? bookmarks.filter(b => b.id !== id) : [...bookmarks, { id, title, href }];
+      localStorage.setItem('mcu_doom_bm', JSON.stringify(bookmarks));
+      updateUI();
+    }
+    function updateUI() {
+      document.getElementById('topProgressText').textContent = Math.round((completed.length / 12) * 100) + '%';
+      document.getElementById('bookmarkCount').textContent = bookmarks.length;
+      document.querySelectorAll('.complete-btn').forEach(btn => {
+        btn.textContent = completed.includes(Number(btn.dataset.ch)) ? '✅ تکمیل شد' : '✓ تمام شد';
+      });
+      const bmList = document.getElementById('bookmarksList');
+      bmList.innerHTML = bookmarks.length
+        ? bookmarks.map(b => `<div class="flex items-center justify-between p-2.5 rounded-xl bg-black/45 border border-white/10"><a href="${b.href}" onclick="closeBookmarksModal()" class="text-white hover:text-gold-light">${b.title}</a><button onclick="toggleBookmark('${b.id}','${b.title}','${b.href}')" class="text-xs text-crimson-light">حذف</button></div>`).join('')
+        : '<p class="text-gray-400 text-center py-3">هنوز بخشی ذخیره نشده است.</p>';
+    }
+    function openBookmarksModal() { const m = document.getElementById('bookmarksModal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeBookmarksModal() { const m = document.getElementById('bookmarksModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    /* =====================================================
+       3D CHARACTER COVERFLOW, GRID & DOSSIER MODAL
+    ===================================================== */
+    function getFilteredChars() {
+      const q = (document.getElementById('charSearch')?.value || '').toLowerCase();
+      return CHARACTERS.filter(c => (activeFaction === 'همه' || c.group === activeFaction) && (c.name.toLowerCase().includes(q) || c.en.toLowerCase().includes(q)));
+    }
+    function renderFactions() {
+      const groups = ['همه', 'انتقام‌جویان اولیه', 'تانوس و مولتی‌ورس', 'چهار شگفت‌انگیز', 'مردان ایکس', 'دکتر دوم'];
+      document.getElementById('factionPills').innerHTML = groups.map(g => `
+        <button onclick="activeFaction='${g}'; cfIndex=0; renderCoverflow(); renderGrid();" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${activeFaction === g ? 'bg-gold text-obsidian border-gold shadow-lg shadow-gold/25' : 'bg-white/5 text-gray-300 border-white/10 hover:bg-white/10'}">${g}</button>
+      `).join('');
+    }
+    function renderCoverflow() {
+      const list = getFilteredChars();
+      if (!list.length) return;
+      if (cfIndex >= list.length) cfIndex = 0;
+      const stage = document.getElementById('coverflowStage');
+      stage.innerHTML = list.map((ch, i) => {
+        const offset = i - cfIndex;
+        const abs = Math.abs(offset);
+        if (abs > 3) return '';
+        const tx = offset * 175, tz = -abs * 140, ry = offset * -28;
+        const scale = abs === 0 ? 1.04 : Math.max(0.68, 1 - abs * 0.14);
+        const opacity = abs === 0 ? 1 : Math.max(0.32, 1 - abs * 0.28);
+        return `
+          <div onclick="${abs === 0 ? `openCharModal('${ch.id}')` : `cfIndex=${i}; renderCoverflow();`}"
+               class="coverflow-item rounded-2xl p-3 bg-gradient-to-b from-[#161c2a] to-[#080a10] border ${abs === 0 ? 'border-cyanx shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_32px_rgba(56,189,248,0.28)]' : 'border-white/15'}"
+               style="transform: translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale}); opacity:${opacity}; z-index:${20 - abs}; filter: blur(${abs ? abs * 1.2 : 0}px);">
+            <div class="w-full h-56 rounded-xl overflow-hidden relative flex items-center justify-center mb-3" style="background: radial-gradient(circle, ${ch.color}99, #08090d 85%); border: 1px solid ${ch.accent}55;">
+              <img src="${ch.img}" alt="${ch.name}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div style="display:none;" class="w-full h-full flex-col items-center justify-center gap-2"><span class="font-display text-3xl text-white">${ch.initials}</span><code class="font-mono text-[10px] px-2 py-0.5 rounded bg-black/70 text-gold-light" dir="ltr">${ch.img}</code></div>
+              <span class="absolute bottom-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-black/75 text-gray-200 border border-white/10">${ch.group}</span>
+            </div>
+            <h3 class="font-display text-xl text-white text-center">${ch.name}</h3>
+            <p class="font-mono text-[10px] text-gray-400 text-center">${ch.en}</p>
+            <p class="text-xs text-gold-light text-center mt-1">${ch.role}</p>
+          </div>`;
+      }).join('');
+      document.getElementById('coverflowCounter').textContent = `${cfIndex + 1} / ${list.length}`;
+      renderFactions();
+    }
+    function moveCoverflow(dir) {
+      const len = getFilteredChars().length;
+      if (!len) return;
+      cfIndex = (cfIndex + dir + len) % len;
+      renderCoverflow();
+    }
+    function setCharView(mode) {
+      const isCF = mode === 'coverflow';
+      document.getElementById('coverflowWrapper').classList.toggle('hidden', !isCF);
+      document.getElementById('gridWrapper').classList.toggle('hidden', isCF);
+      document.getElementById('btnModeCoverflow').className = isCF ? 'px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian transition' : 'px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition';
+      document.getElementById('btnModeGrid').className = !isCF ? 'px-4 py-2 rounded-xl text-xs font-bold bg-gold text-obsidian transition' : 'px-4 py-2 rounded-xl text-xs font-bold text-gray-300 hover:text-white transition';
+      if (!isCF) renderGrid();
+    }
+    function cardHTML(ch) {
+      return `
+        <button onclick="openCharModal('${ch.id}')" class="tilt-card text-right rounded-2xl p-3.5 bg-gradient-to-b from-[#161c2a] to-[#080a10] border border-white/10 hover:border-cyanx/60 flex flex-col gap-2.5 w-full">
+          <div class="w-full h-40 rounded-xl overflow-hidden relative flex items-center justify-center" style="background: radial-gradient(circle, ${ch.color}88, #08090d 85%);">
+            <img src="${ch.img}" alt="${ch.name}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center gap-1"><span class="font-display text-2xl text-white">${ch.initials}</span><code class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-black/70 text-gold-light" dir="ltr">${ch.img}</code></div>
+          </div>
+          <div>
+            <h3 class="font-display text-lg text-white">${ch.name}</h3>
+            <p class="font-mono text-[10px] text-gray-400">${ch.en}</p>
+            <p class="text-xs text-gold-light mt-1">${ch.role}</p>
+          </div>
+        </button>`;
+    }
+    function renderGrid() {
+      document.getElementById('encyclopediaGrid').innerHTML = getFilteredChars().map(cardHTML).join('') || '<p class="text-gray-400 text-sm">موردی یافت نشد.</p>';
+      bindTilt();
+    }
+    function renderChapterSubGrids() {
+      document.getElementById('ch2Cards').innerHTML = CHARACTERS.filter(c => c.group === 'انتقام‌جویان اولیه').map(cardHTML).join('');
+      document.getElementById('ch7Cards').innerHTML = CHARACTERS.filter(c => c.group === 'تانوس و مولتی‌ورس' && c.id !== 'thanos').map(cardHTML).join('');
+      document.getElementById('ch8Cards').innerHTML = CHARACTERS.filter(c => c.group === 'چهار شگفت‌انگیز').map(cardHTML).join('');
+      document.getElementById('ch9Cards').innerHTML = CHARACTERS.filter(c => c.group === 'مردان ایکس').map(cardHTML).join('');
+      bindTilt();
+    }
+
+    function openCharModal(id) {
+      const ch = CHARACTERS.find(c => c.id === id);
+      if (!ch) return;
+      const code = `MCU-${String(CHARACTERS.indexOf(ch) + 1).padStart(2, '0')}`;
+      const isThreat = ch.id === 'doom' || ch.id === 'thanos' || ch.id === 'wanda';
+      const threatLabel = ch.id === 'doom' ? 'OMEGA // CRITICAL' : ch.id === 'thanos' ? 'ALPHA // SEVERE' : ch.id === 'wanda' ? 'OMEGA // UNSTABLE' : 'BETA // ALLY';
+      const threatColor = isThreat ? '#f87171' : '#34d399';
+      const related = CHARACTERS.filter(c => c.group === ch.group && c.id !== ch.id).slice(0, 4);
+
+      document.getElementById('charModalContent').innerHTML = `
+        <div class="flex items-center justify-between font-mono text-[11px] text-cyanx-light border-b border-cyanx/25 pb-2.5 mb-5 pl-10">
+          <span>DOSSIER ID: ${code}</span>
+          <span style="color:${threatColor}">● ${threatLabel}</span>
+        </div>
+        <div class="flex flex-col sm:flex-row items-center gap-5 mb-5">
+          <div class="w-32 h-36 rounded-2xl overflow-hidden shrink-0 flex items-center justify-center border-2 shadow-[0_0_28px_rgba(56,189,248,0.2)]" style="border-color:${ch.accent}; background:${ch.color}66;">
+            <img src="${ch.img}" alt="${ch.name}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div style="display:none;" class="w-full h-full flex-col items-center justify-center gap-1 p-2 text-center"><span class="font-display text-3xl text-white">${ch.initials}</span><code class="font-mono text-[9px] text-gold-light" dir="ltr">${ch.img}</code></div>
+          </div>
+          <div class="text-center sm:text-right flex-1">
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-cyanx/10 border border-cyanx/35 text-cyanx-light">${ch.group}</span>
+            <h3 class="font-display text-3xl sm:text-4xl text-white mt-2">${ch.name}</h3>
+            <p class="font-mono text-xs text-gray-400 mt-0.5">${ch.en}</p>
+            <p class="text-xs font-bold text-gold-light mt-1.5">${ch.role}</p>
+            <div class="mt-3 space-y-2 text-right">
+              <div><div class="flex justify-between font-mono text-[10px] text-gray-300 mb-0.5"><span>POWER</span><span>${ch.power}/100</span></div><div class="metric-track"><div class="metric-fill bg-gradient-to-l from-cyanx to-doom" style="width:${ch.power}%"></div></div></div>
+              <div><div class="flex justify-between font-mono text-[10px] text-gray-300 mb-0.5"><span>INTEL</span><span>${ch.intel}/100</span></div><div class="metric-track"><div class="metric-fill bg-gradient-to-l from-gold to-cyanx" style="width:${ch.intel}%"></div></div></div>
+              <div><div class="flex justify-between font-mono text-[10px] text-gray-300 mb-0.5"><span>COMBAT</span><span>${ch.combat}/100</span></div><div class="metric-track"><div class="metric-fill bg-gradient-to-l from-crimson-light to-gold" style="width:${ch.combat}%"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="space-y-2.5 text-sm text-gray-200 leading-7 mb-5">
+          <div class="p-3.5 rounded-xl bg-black/55 border border-white/10"><strong class="text-gold-light">منشأ داستانی:</strong> ${ch.origin}</div>
+          <div class="p-3.5 rounded-xl bg-black/55 border border-white/10"><strong class="text-cyanx-light">قدرت‌ها:</strong> ${ch.powers}</div>
+          <div class="p-3.5 rounded-xl bg-black/55 border border-doom/40"><strong class="text-doom-light">وضعیت و پیوند با روز رستاخیز:</strong> ${ch.fate}</div>
+        </div>
+        ${related.length ? `
+          <div class="border-t border-white/10 pt-3.5">
+            <div class="text-xs font-bold text-gray-400 mb-2">پرونده‌های مرتبط:</div>
+            <div class="flex flex-wrap gap-2">${related.map(r => `<button onclick="openCharModal('${r.id}')" class="char-ref">${r.name}</button>`).join('')}</div>
+          </div>` : ''}`;
+      const m = document.getElementById('charModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeCharModal() { const m = document.getElementById('charModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+
+    /* =====================================================
+       UNIVERSAL AUTO-LINKER FOR ALL 21 CHARACTERS
+    ===================================================== */
+    function autoLinkCharacters(rootEl) {
+      if (!rootEl) return;
+      const pairs = [];
+      CHAR_ALIASES.forEach(a => a.terms.forEach(t => pairs.push({ term: t, id: a.id })));
+      pairs.sort((a, b) => b.term.length - a.term.length);
+      const escaped = pairs.map(p => p.term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+      const regex = new RegExp(`(${escaped.join('|')})`, 'g');
+      const termToId = Object.fromEntries(pairs.map(p => [p.term, p.id]));
+
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+          const parent = node.parentElement;
+          if (!parent || parent.closest('button, a, h1, h2, h3, h4, input, textarea, script, style, code, svg, #charModal, #coverflowStage, .char-ref')) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          regex.lastIndex = 0;
+          return regex.test(node.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        }
+      });
+
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+
+      nodes.forEach(node => {
+        const text = node.nodeValue;
+        regex.lastIndex = 0;
+        const frag = document.createDocumentFragment();
+        let lastIndex = 0, match;
+        while ((match = regex.exec(text)) !== null) {
+          if (match.index > lastIndex) frag.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'char-ref';
+          btn.textContent = match[0];
+          const cid = termToId[match[0]];
+          btn.onclick = () => openCharModal(cid);
+          frag.appendChild(btn);
+          lastIndex = regex.lastIndex;
+        }
+        if (lastIndex < text.length) frag.appendChild(document.createTextNode(text.slice(lastIndex)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+
+    /* =====================================================
+       3D ORBITING INFINITY STONES & MULTIVERSE SVG
+    ===================================================== */
+    function renderStones(activeId = 'space') {
+      const ring = document.getElementById('stonesOrbitRing');
+      ring.innerHTML = STONES.map((s, idx) => {
+        const angle = (idx / STONES.length) * 360;
+        const active = s.id === activeId;
+        return `<button onclick="renderStones('${s.id}')" class="stone-orb-node border ${active ? 'border-white scale-110' : 'border-white/40'}" style="transform: rotateY(${angle}deg) translateZ(125px); background: radial-gradient(circle at 30% 30%, #fff, ${s.color}); box-shadow: 0 0 ${active ? 32 : 16}px ${s.color};"><span class="text-[10px] font-black text-obsidian">${s.name}</span></button>`;
+      }).join('');
+      document.getElementById('stonesButtons').innerHTML = STONES.map(s => `<button onclick="renderStones('${s.id}')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${s.id === activeId ? 'bg-white/15 border-white text-white' : 'bg-black/45 border-white/10 text-gray-300'}">${s.name}</button>`).join('');
+      const st = STONES.find(s => s.id === activeId);
+      const panel = document.getElementById('stoneDetailPanel');
+      panel.style.borderColor = st.color;
+      panel.style.boxShadow = `0 0 28px ${st.color}28`;
+      panel.innerHTML = `<h4 class="font-display text-xl text-white mb-1">سنگ ${st.name}</h4><p class="text-sm text-gray-200">${st.desc}</p>`;
+    }
+
+    function drawMultiverse() {
+      let svg = `<path d="M 30 110 L 770 110" stroke="#e5b85c" stroke-width="5" fill="none" />`;
+      for (let i = 1; i <= branchCount; i++) {
+        const up = i % 2 === 1;
+        const sx = 120 + i * 75;
+        const ey = up ? 110 - (24 + (i * 17) % 68) : 110 + (24 + (i * 17) % 68);
+        const col = up ? '#10b981' : '#f87171';
+        svg += `<path d="M ${sx} 110 Q ${sx + 70} ${ey} 770 ${ey}" stroke="${col}" stroke-width="3" fill="none" /><circle cx="${sx}" cy="110" r="5" fill="${col}" />`;
+      }
+      document.getElementById('multiverseSvg').innerHTML = svg;
+      document.getElementById('branchInfoText').textContent = `ACTIVE TIMELINE BRANCHES: ${branchCount}`;
+    }
+    function spawnBranch() { if (branchCount < 8) { branchCount++; drawMultiverse(); } }
+    function resetBranches() { branchCount = 2; drawMultiverse(); }
+
+    /* =====================================================
+       TIMELINE, QUIZ, GLOSSARY & COMMAND PALETTE
+    ===================================================== */
+    function renderExtras() {
+      document.getElementById('timelineList').innerHTML = TIMELINE.map(t => `<div class="relative p-3.5 rounded-xl bg-black/45 border border-white/10"><span class="absolute -right-[26px] top-4 w-3 h-3 rounded-full bg-gold"></span><span class="text-xs font-bold text-gold-light">${t.year}</span> — <span class="text-sm font-semibold text-white">${t.title}</span></div>`).join('');
+      document.getElementById('quizContainer').innerHTML = QUIZ.map((q, i) => `
+        <div class="p-4 rounded-2xl bg-black/45 border border-white/10">
+          <p class="font-bold text-white text-sm mb-2.5">${i + 1}. ${q.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2">${q.opts.map((o, oi) => `<button onclick="ansQuiz(${i},${oi})" class="qbtn-${i} px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-right transition">${o}</button>`).join('')}</div>
+          <p id="qexp-${i}" class="hidden text-xs text-doom-light mt-2"></p>
+        </div>`).join('');
+      renderGlossary('');
+    }
+    function renderGlossary(q) {
+      const ql = (q || '').toLowerCase().trim();
+      const items = GLOSSARY.filter(g => !ql || g.term.toLowerCase().includes(ql) || g.def.toLowerCase().includes(ql));
+      document.getElementById('glossaryGrid').innerHTML = items.map(g => `<div class="p-4 rounded-2xl bg-black/45 border border-white/10"><h4 class="font-display text-lg text-gold-light">${g.term}</h4><p class="text-xs text-gray-300 mt-1">${g.def}</p></div>`).join('') || '<p class="text-xs text-gray-400">موردی یافت نشد.</p>';
+    }
+    const qDone = {};
+    function ansQuiz(i, oi) {
+      if (qDone[i] !== undefined) return;
+      qDone[i] = oi;
+      document.querySelectorAll(`.qbtn-${i}`).forEach((b, idx) => {
+        if (idx === QUIZ[i].ans) b.classList.add('border-doom-light', 'bg-doom/25');
+        else if (idx === oi) b.classList.add('border-crimson-light', 'bg-crimson/25');
+      });
+      const e = document.getElementById(`qexp-${i}`);
+      e.classList.remove('hidden'); e.textContent = QUIZ[i].exp;
+      autoLinkCharacters(e);
+      if (Object.keys(qDone).length === QUIZ.length) {
+        const s = Object.keys(qDone).filter(k => qDone[k] === QUIZ[k].ans).length;
+        const r = document.getElementById('quizResult');
+        r.classList.remove('hidden');
+        r.innerHTML = `<div class="font-display text-2xl text-doom-light">امتیاز شما: ${s} از ${QUIZ.length}</div>`;
+      }
+    }
+
+    function openCmdPalette() {
+      const m = document.getElementById('cmdPalette');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      const inp = document.getElementById('cmdInput');
+      inp.value = ''; renderCmdResults('');
+      setTimeout(() => inp.focus(), 40);
+    }
+    function closeCmdPalette() { const m = document.getElementById('cmdPalette'); m.classList.add('hidden'); m.classList.remove('flex'); }
+    function renderCmdResults(q) {
+      const ql = q.toLowerCase().trim();
+      const chars = CHARACTERS.filter(c => !ql || c.name.toLowerCase().includes(ql) || c.en.toLowerCase().includes(ql)).slice(0, 8);
+      document.getElementById('cmdResults').innerHTML = chars.map(c => `
+        <button onclick="closeCmdPalette(); openCharModal('${c.id}')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-cyanx/15 border border-white/10 text-right transition">
+          <div><div class="font-bold text-white text-sm">${c.name}</div><div class="font-mono text-[10px] text-gray-400">${c.en}</div></div>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-black/50 text-cyanx-light">${c.group}</span>
+        </button>`).join('') || '<p class="text-xs text-gray-400 text-center py-4">موردی یافت نشد.</p>';
+    }
+
+    /* =====================================================
+       TELEMETRY, STARFIELD, PARALLAX & TILT
+    ===================================================== */
+    function initTelemetry() {
+      const clock = document.getElementById('liveClock');
+      const tick = () => { if (clock) clock.textContent = 'UTC ' + new Date().toISOString().slice(11, 19); };
+      tick(); setInterval(tick, 1000);
+      const bar = document.getElementById('scrollProgressBar');
+      const sector = document.getElementById('activeSector');
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        if (bar) bar.style.width = (docH > 0 ? Math.min(100, Math.round((window.scrollY / docH) * 100)) : 0) + '%';
+        if (sector) {
+          let cur = 'SECTOR: HERO';
+          document.querySelectorAll('.chapter-section').forEach(el => {
+            if (el.getBoundingClientRect().top <= 260) cur = `SECTOR: CH-${el.dataset.chapter.padStart(2, '0')}`;
+          });
+          sector.textContent = cur;
+        }
+      });
+    }
+    function bindTilt() {
+      if (window.matchMedia('(pointer: coarse)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty('--spot-x', x + 'px');
+          card.style.setProperty('--spot-y', y + 'px');
+          card.style.transform = `perspective(900px) rotateX(${((y / r.height) - 0.5) * -9}deg) rotateY(${((x / r.width) - 0.5) * 9}deg) translateZ(10px)`;
+        });
+        card.addEventListener('mouseleave', () => card.style.transform = '');
+      });
+    }
+    function initHeroParallax() {
+      const portal = document.getElementById('heroPortal');
+      if (!portal || window.matchMedia('(pointer: coarse)').matches) return;
+      window.addEventListener('mousemove', e => {
+        portal.style.transform = `rotateY(${(e.clientX / window.innerWidth - 0.5) * 14}deg) rotateX(${(e.clientY / window.innerHeight - 0.5) * -14}deg)`;
+      });
+    }
+    function initStarfield() {
+      const canvas = document.getElementById('spaceCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+      const stars = Array.from({ length: 120 }, () => ({
+        x: (Math.random() - 0.5) * w * 1.4,
+        y: (Math.random() - 0.5) * h * 1.4,
+        z: Math.random() * 900 + 50,
+        c: ['#ffffff', '#fde09b', '#34d399', '#38bdf8'][Math.floor(Math.random() * 4)]
+      }));
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        const cx = w / 2, cy = h / 2;
+        for (const s of stars) {
+          s.z -= 1.3;
+          if (s.z <= 1) { s.z = 900; s.x = (Math.random() - 0.5) * w * 1.4; s.y = (Math.random() - 0.5) * h * 1.4; }
+          const k = 320 / s.z, px = cx + s.x * k, py = cy + s.y * k;
+          if (px >= 0 && px <= w && py >= 0 && py <= h) {
+            ctx.beginPath(); ctx.arc(px, py, Math.max(0.6, (1 - s.z / 900) * 2.4), 0, Math.PI * 2);
+            ctx.fillStyle = s.c; ctx.globalAlpha = 1 - s.z / 900; ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initStarfield();
+      initHeroParallax();
+      initTelemetry();
+      renderCoverflow();
+      renderChapterSubGrids();
+      renderStones('space');
+      drawMultiverse();
+      renderExtras();
+      updateUI();
+      autoLinkCharacters(document.querySelector('main'));
+
+      document.getElementById('charSearch').addEventListener('input', renderGrid);
+      document.getElementById('glossarySearch').addEventListener('input', e => renderGlossary(e.target.value));
+      document.getElementById('cmdInput').addEventListener('input', e => renderCmdResults(e.target.value));
+      window.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdPalette(); }
+        else if (e.key === 'Escape') { closeCmdPalette(); closeCharModal(); closeBookmarksModal(); }
+      });
+
+      const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+      document.querySelectorAll('.reveal-3d').forEach(el => obs.observe(el));
+    });
+  </script>
+</body>
+</html>
